@@ -1,0 +1,51 @@
+problem:
+  name: helmholtz_2d
+  bounds:
+    - [-1.0, 1.0]
+    - [-1.0, 1.0]
+  wave_number: 1.0
+  a1: 2.0
+  a2: 3.0
+  num_residual: 400
+  num_boundary: 0
+  num_initial: 0
+  num_observation: 0
+
+model:
+  width: 32
+  depth: 5
+  activation: tanh
+  use_feature_embedding: false
+  fourier_dim: 8
+  taylor_order: 3
+
+sampler:
+  name: fixed
+  period: 400
+  rad_k: 1.0
+  rad_c: 1.0
+  dense_multiplier: 100
+  dense_cap: 100000
+  candidate_multiplier: 1.0
+  adaptive_top_fraction: 0.5
+
+train:
+  steps: 20000
+  lr: 0.001
+  seed: 0
+  device: auto
+  log_every: 500
+  save_every: 5000
+  weights:
+    residual: 1.0
+    boundary: 0.0
+    initial: 0.0
+    observation: 0.0
+
+eval:
+  grid_size: 128
+
+output:
+  root: artifacts
+  experiment_name: helmholtz_2d
+  method_name: fixed

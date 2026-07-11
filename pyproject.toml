@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hapinn-repro"
+version = "0.1.0"
+description = "PyTorch reproduction of the hybrid adaptive PINN paper"
+requires-python = ">=3.9"
+dependencies = [
+  "matplotlib>=3.7",
+  "numpy>=1.24",
+  "pillow>=10.0",
+  "pyyaml>=6.0",
+  "scipy>=1.10",
+  "torch>=2.0",
+]
+
+[project.scripts]
+hapinn = "hapinn.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["hapinn*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

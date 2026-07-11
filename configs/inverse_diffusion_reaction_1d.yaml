@@ -1,0 +1,55 @@
+problem:
+  name: inverse_diffusion_reaction_1d
+  bounds:
+    - [0.0, 1.0]
+  diffusion: 0.01
+  num_residual: 9
+  num_boundary: 2
+  num_initial: 0
+  num_observation: 8
+
+model:
+  width: 20
+  depth: 5
+  activation: tanh
+  use_feature_embedding: false
+  fourier_dim: 8
+  taylor_order: 3
+  parameter_nets:
+    - name: reaction_rate
+      width: 20
+      depth: 5
+      activation: tanh
+
+sampler:
+  name: fixed
+  period: 500
+  rad_k: 1.0
+  rad_c: 1.0
+  dense_multiplier: 100
+  dense_cap: 100000
+  candidate_multiplier: 1.0
+  adaptive_top_fraction: 0.5
+
+train:
+  steps: 20000
+  lr: 0.0001
+  seed: 0
+  device: auto
+  log_every: 500
+  save_every: 5000
+  track_eval_error: false
+  resample_snapshot_steps: []
+  weights:
+    residual: 1.0
+    boundary: 1.0
+    initial: 1.0
+    observation: 1.0
+
+eval:
+  grid_size: 512
+
+output:
+  root: artifacts
+  experiment_name: inverse_diffusion_reaction_1d
+  method_name: fixed
